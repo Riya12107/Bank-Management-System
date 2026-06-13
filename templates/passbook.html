@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passbook</title>
+    <link rel="stylesheet" href="{% static 'passbook.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <a href="{% url 'customer_home' %}" class="back-btn">Dashboard</a>
+    </header>
+
+    <div class="container">
+
+        <div class="passbook-card">
+            <h2>Transaction Passbook</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Credit</th>
+                        <th>Debit</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td>{{ t.date|date:"d-m-Y" }}</td>
+                        <td>{{ t.description }}</td>
+                        <td class="credit">₹ {{ t.credit }}</td>
+                        <td class="debit">₹ {{ t.debit }}</td>
+                        <td>₹ {{ t.balance }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="no-record">
+                            No Transactions Found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

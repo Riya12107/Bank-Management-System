@@ -1,0 +1,94 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Registration</title>
+    <link rel="stylesheet" href="{% static 'register.css' %}">
+</head>
+<body>
+
+<div class="register-container">
+    <h2>Bank Registration</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+                <div class="input-group">
+            <label>Account Number</label>
+            <input type="text" name="account_number" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required>
+        </div>
+
+        <div class="input-group">
+            <label>Role</label>
+            <select id="role" onchange="toggleBranch()" name="role" required>
+                <option value="">Select Role</option>
+                <option value="customer">Customer</option>
+                <option value="manager">Manager</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <div class="input-group" id="branch-section">
+            <label>Branch</label>
+            <select name="branch"   required>
+                <option>Select Branch</option>
+                <option>Ahmedabad</option>
+                <option>Rajkot</option>
+                <option>Junagadh</option>
+                <option>Surat</option>
+                <option>Vadodara</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" required>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+function toggleBranch() {
+    let role = document.getElementById("role").value;
+    let branchSection = document.getElementById("branch-section");
+
+    if(role === "admin") {
+        branchSection.style.display = "none";
+    } else {
+        branchSection.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

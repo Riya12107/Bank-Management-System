@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="{% static 'customer_home.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <a href="#" class="logout-btn">Logout</a>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome-card">
+            <h2>Welcome,{{customer.full_name}}</h2>
+            <p>Manage your account information here.</p>
+        </div>
+
+        <div class="account-card">
+            <h3>Account Information</h3>
+
+            <div class="info">
+                <span>Account Number:</span>
+                <strong>{{customer.account_number}}</strong>
+            </div>
+
+            <div class="info">
+                <span>Mobile Number:</span>
+                <strong>{{customer.phone}}</strong>
+            </div>
+
+            <div class="info">
+                <span>Available Balance:</span>
+                <strong>₹ {{customer.balance|floatformat:2}}</strong>
+            </div>
+        </div>
+
+        <div class="feature-section">
+
+            <a href="#" class="feature-card">
+                <h3>Profile Management</h3>
+            </a>
+
+            <a href="{% url 'passbook' %}" class="feature-card">
+                <h3>Passbook</h3>
+            </a>
+
+            <a href="#" class="feature-card">
+                <h3>Change Name</h3>
+            </a>
+
+            <a href="#" class="feature-card">
+                <h3>Change Password</h3>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

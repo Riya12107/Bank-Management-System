@@ -1,3 +1,97 @@
-from django.shortcuts import render
-
+from django.shortcuts import render,redirect
+from django.contrib.auth import authenticate
+from django.contrib.auth.models import User
+from django.contrib.auth.hashers import make_password
+from .models import Transaction, register
+from django.contrib.auth.hashers import check_password
+import random as random
 # Create your views here.
+def register_view(request):
+    if request.method == 'POST':
+        full_name = request.POST['full_name']
+        username = request.POST['username']
+        account_number = request.POST['account_number']
+        email = request.POST['email']
+        phone = request.POST['phone']
+        role = request.POST['role']
+        branch = request.POST['branch']
+        password = request.POST['password']
+        confirm_password = request.POST['confirm_password']
+        balance = random.uniform(10000, 10000000)
+
+        if password != confirm_password:
+            return render(request, 'register.html', {'error': 'Passwords do not match'})
+
+        if register.objects.filter(username=username).exists():
+            return render(request, 'register.html', {'error': 'Username already exists'})
+
+        if register.objects.filter(account_number=account_number).exists():
+            return render(request, 'register.html', {'error': 'Account number already exists'})
+
+        user = register(username=username, account_number=account_number, email=email, password=make_password(password),full_name=full_name, phone=phone, role=role, branch=branch, balance=balance)
+
+        user.save()
+        return redirect('login')
+
+    return render(request, 'register.html')
+
+def login_view(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        account_number = request.POST['account_number']
+        password = request.POST['password']
+        role = request.POST['role']
+        try:
+            user = register.objects.get(username=username, account_number=account_number,
+                                         role=role)
+
+
+            if check_password(password, user.password):
+
+                request.session['username'] = user.username
+                request.session['role'] = user.role     
+                request.session['account_number'] = user.account_number
+
+                if role == 'customer':
+                    return redirect('customer_home')  # Redirect to customer dashboard
+                elif role == 'manager':
+                    return redirect('manager_home')  # Redirect to manager dashboard
+                elif role == 'admin':
+                    return redirect('admin_home')  # Redirect to admin dashboard
+            else:
+                   return render(request, 'login.html', {'error': 'Invalid username or password'})
+        except register.DoesNotExist:
+            return render(request, 'login.html', {'error': 'Invalid username or password'})
+        
+    return render(request, 'login.html')
+
+
+def customer_home(request):
+
+    username=request.session.get('username')
+    if not username:
+        return redirect('login')
+    
+    customer = register.objects.get(username=username)
+ 
+    return render(request, 'customer_home.html',
+                  {'customer': customer}
+                  )
+
+def passbook_view(request):
+    customer=register.objects.get(username=request.session['username'])
+    credit=random.uniform(1.00, 100000.00)
+    debit=random.uniform(1.00, 100000.00)
+    
+    if not customer:
+        return redirect('login')
+    
+
+    transactions = Transaction.objects.filter(customer=customer).order_by('-date')
+    user=Transaction(customer=customer, credit=credit, debit=debit, balance=customer.balance)
+    user.save()
+
+
+    return render(request, 'passbook.html',
+                   {'transactions': transactions}
+                   )

@@ -1,0 +1,85 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#0f4c81,#1e88e5);
+}
+
+.login-container{
+    width: 400px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+}
+
+.login-container h2{
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 10px;
+}
+
+.login-container h3{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.login-container form{
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container input,
+.login-container select{
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+.login-container input:focus,
+.login-container select:focus{
+    border-color: #1e88e5;
+}
+
+.login-container button{
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0f4c81;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover{
+    background: #1e88e5;
+}
+
+.error{
+    color: red;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.register-link{
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-link a{
+    color: #0f4c81;
+    text-decoration: none;
+    font-weight: bold;
+}
