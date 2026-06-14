@@ -13,7 +13,7 @@
 <div class="register-container">
     <h2>Bank Registration</h2>
 
-    <form method="post">
+    <form method="POST">
         {% csrf_token %}
 
         <div class="input-group">
@@ -81,11 +81,14 @@
 function toggleBranch() {
     let role = document.getElementById("role").value;
     let branchSection = document.getElementById("branch-section");
+    let branchSelect = document.querySelector('select[name="branch"]');
 
-    if(role === "admin") {
+    if (role === "admin") {
         branchSection.style.display = "none";
+        branchSelect.required = false;
     } else {
         branchSection.style.display = "block";
+        branchSelect.required = true;
     }
 }
 </script>

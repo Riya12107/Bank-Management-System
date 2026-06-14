@@ -25,4 +25,7 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('customer_home/', views.customer_home, name='customer_home'),
     path('passbook/', views.passbook_view, name='passbook'),
+    path('manager_home/', views.manager_view, name='manager_home'),
+    path('admin_home/', views.admin_view, name='admin_home'),
 ]
+

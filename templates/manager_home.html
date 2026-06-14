@@ -1,0 +1,62 @@
+{%load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="{% static 'manager_home.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Manager Dashboard</h1>
+
+        <div class="menu">
+            <a href="#">View Customers</a>
+            <a href="#">Logout</a>
+        </div>
+    </header>
+
+    <section class="customer-section">
+
+        <div class="top-bar">
+            <h2>Customer Records</h2>
+
+            <input type="text" placeholder="Search Customer">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Account Number</th>
+                    <th>Balance</th>
+                    <th>Branch</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customer %}
+                <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>{{ customer.full_name }}</td>
+                    <td>{{ customer.username }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.account_number }}</td>
+                    <td>{{ customer.balance }}</td>
+                    <td>{{ customer.branch }}</td>
+                </tr>
+                {% endfor %}
+
+
+            </tbody>
+        </table>
+
+    </section>
+
+</body>
+</html>

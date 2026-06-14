@@ -2,7 +2,7 @@ from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.contrib.auth.hashers import make_password
-from .models import Transaction, register
+from .models import Transaction, register,branch
 from django.contrib.auth.hashers import check_password
 import random as random
 # Create your views here.
@@ -95,3 +95,27 @@ def passbook_view(request):
     return render(request, 'passbook.html',
                    {'transactions': transactions}
                    )
+
+def manager_view(request):
+    manager_id = request.session.get('username')
+    manager = register.objects.get(username=manager_id,role='manager')
+
+    
+    customer = register.objects.filter(role='customer',branch=manager.branch)
+    
+    return render(request, 'manager_home.html', {'customer': customer, 'manager': manager})
+
+def admin_view(request):
+    managers= register.objects.filter(role='manager')
+    
+    branch_data = []
+    for branch_name, _ in register.BRANCH_CHOICES:
+       
+        count = register.objects.filter(role='customer', branch=branch_name).count()
+        branch_data.append({'branch_name': branch_name, 'customer_count': count})
+
+    context = {
+        'managers': managers,
+        'branch_data': branch_data,
+    }
+    return render(request, 'admin_home.html', context)

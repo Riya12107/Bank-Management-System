@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container{
+            width: 95%;
+            margin: auto;
+        }
+
+        .header{
+            background: #003366;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .header h1{
+            font-size: 32px;
+        }
+
+        .section-title{
+            margin: 25px 0 15px;
+            color: #333;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th{
+            background-color: #003366;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td{
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover{
+            background-color: #f5f5f5;
+        }
+
+        .btn{
+            padding: 6px 12px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .view{
+            background-color: #198754;
+        }
+
+        .edit{
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .delete{
+            background-color: #dc3545;
+        }
+
+        .table-container{
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+    </div>
+
+    <!-- Manager List -->
+
+    <div class="table-container">
+        <h2 class="section-title">Manager List</h2>
+
+        <table>
+            <tr>
+                <th>Manager ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Branch</th>
+                <th>Phone</th>
+                <th>Action</th>
+            </tr>
+
+            {% for manager in managers %}
+            <tr>
+                <td>{{ manager.id }}</td>
+                <td>{{ manager.username }}</td>
+                <td>{{ manager.email }}</td>
+                <td>{{ manager.branch }}</td>
+                <td>{{ manager.phone }}</td>
+                <td>
+                    <a href="#" class="btn view">View</a>
+                    <a href="#" class="btn edit">Edit</a>
+                    <a href="#" class="btn delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Branch Wise Customer Count -->
+
+    <div class="table-container">
+        <h2 class="section-title">Branch-wise Customer Count</h2>
+
+        <table>
+            <tr>
+                <th>Branch Name</th>
+                <th>Total Customers</th>
+            </tr>
+
+            {% for item in branch_data %}
+            <tr>
+                <td>{{ item.branch_name }}</td>
+                <td>{{ item.customer_count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
