@@ -8,7 +8,12 @@ class register(models.Model):
     account_number = models.CharField(max_length=20, unique=True,null=True,blank=True)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=15)
-    role = models.CharField(max_length=100,default='customer')
+    ROLE_CHOICES = [
+        ('customer', 'Customer'),
+        ('manager', 'Manager'),
+        ('admin', 'Admin'),
+    ]
+    role = models.CharField(max_length=100,default='customer',choices=ROLE_CHOICES)
 
     BRANCH_CHOICES = [
         ('Ahmedabad', 'Ahmedabad'),
@@ -21,6 +26,7 @@ class register(models.Model):
     branch = models.CharField(max_length=100,default='Ahmedabad',choices=BRANCH_CHOICES)
     password = models.CharField(max_length=100,)
     balance = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    isapproved = models.BooleanField(default=False)
 
 
     def __str__(self):

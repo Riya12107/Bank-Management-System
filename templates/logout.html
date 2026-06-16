@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f4c81, #2a9df4);
+        }
+
+        .logout-box{
+            background: #fff;
+            width: 450px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .logout-icon{
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        h1{
+            color: #0f4c81;
+            margin-bottom: 15px;
+        }
+
+        p{
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        .login-btn{
+            display: inline-block;
+            text-decoration: none;
+            background: #0f4c81;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover{
+            background: #08345a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logout-box">
+        <div class="logout-icon">✓</div>
+
+        <h1>Logged Out Successfully</h1>
+
+        <p>
+            Thank you for using our Bank Management System.
+            Your session has ended securely.
+        </p>
+
+        <a href="{% url 'login' %}" class="login-btn">
+            Login Again
+        </a>
+    </div>
+
+</body>
+</html>

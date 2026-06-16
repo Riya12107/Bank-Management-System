@@ -27,5 +27,15 @@ urlpatterns = [
     path('passbook/', views.passbook_view, name='passbook'),
     path('manager_home/', views.manager_view, name='manager_home'),
     path('admin_home/', views.admin_view, name='admin_home'),
+    path(
+        'approve_request/',
+        views.approve_request,
+        name='approve_request'
+    ),
+    path(
+        'approve/',
+        views.approve_admin,
+        name='approve_admin'
+    )
 ]
 

@@ -1,0 +1,26 @@
+   <h2>Admin Registration Requests</h2>
+
+    {% for request in pending_admins %}
+    <div class="request-card">
+
+        <div class="request-info">
+            <h3>New Admin Request</h3>
+            <p><strong>Name:</strong> {{ request.full_name }} wants to register as an admin.</p>
+            <p><strong>Username:</strong> {{ request.username }}</p>
+            <p><strong>Email:</strong> {{ request.email }}</p>
+        </div>
+
+        <div class="request-buttons">
+            <a href="{% url 'approve_admin' request.id %}" class="approve-btn">
+                Approve
+            </a>
+
+            <a href="{% url 'reject_admin' request.id %}" class="reject-btn">
+                Reject
+            </a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+

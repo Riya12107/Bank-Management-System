@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login</title>
+    <title> bank Login</title>
     <link rel="stylesheet" href="{% static 'login.css' %}">
 </head>
 <body>
@@ -21,16 +21,22 @@
             {% csrf_token %}
 
             <input type="text" name="username" placeholder="Username" required>
-            <input type="text" name="account_number" placeholder="Account Number" required>
+
+            <div id="account-section" onchange="toggleBranch()">
+                <input type="text" name="account_number" placeholder="Account Number" required>
+            </div>
+            
 
             <input type="password" name="password" placeholder="Password" required>
 
-            <select name="role">
+            <select id="role" onchange="toggleBranch()" name="role" required>
                 <option value="customer">Customer</option>
                 <option value="manager">Manager</option>
                 <option value="admin">Admin</option>
             </select>
 
+
+    
             <button type="submit">Login</button>
         </form>
 
@@ -40,6 +46,26 @@
         </p>
 
     </div>
+
+    <script>
+function toggleBranch() {
+    let role = document.getElementById("role").value;
+
+    let accountSection = document.getElementById("account-section");
+    let account_number = document.querySelector('input[name="account_number"]');
+
+    if (role === "admin") {
+
+        account_number.required = false;
+        accountSection.style.display = "none";
+    } else {
+        accountSection.style.display = "block";
+        account_number.required = true;
+
+
+    }
+}
+</script>
 
 </body>
 </html>

@@ -1,7 +1,11 @@
+from itertools import count
+
 from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.contrib.auth.hashers import make_password
+
+from bankapp import admin
 from .models import Transaction, register,branch
 from django.contrib.auth.hashers import check_password
 import random as random
@@ -30,10 +34,22 @@ def register_view(request):
 
         user = register(username=username, account_number=account_number, email=email, password=make_password(password),full_name=full_name, phone=phone, role=role, branch=branch, balance=balance)
 
+        if user.role == 'admin':
+            admin_count = register.objects.filter(
+                role='admin',
+                isapproved=True).count()
+            
+            if admin_count == 0:
+                user.isapproved = True
+            else:
+                user.isapproved = False
+        
+
         user.save()
         return redirect('login')
+    else:
 
-    return render(request, 'register.html')
+        return render(request, 'register.html')
 
 def login_view(request):
     if request.method == 'POST':
@@ -41,6 +57,8 @@ def login_view(request):
         account_number = request.POST['account_number']
         password = request.POST['password']
         role = request.POST['role']
+
+
         try:
             user = register.objects.get(username=username, account_number=account_number,
                                          role=role)
@@ -52,6 +70,11 @@ def login_view(request):
                 request.session['role'] = user.role     
                 request.session['account_number'] = user.account_number
 
+                if role == 'admin' and not user.isapproved:
+                    return render(request, 'login.html', {'error': 'Admin account is not approved yet. Please wait for approval.'})
+                if user.role != role:
+                    return render(request, 'login.html', {'error': 'Invalid role for the given username'})
+
                 if role == 'customer':
                     return redirect('customer_home')  # Redirect to customer dashboard
                 elif role == 'manager':
@@ -59,7 +82,7 @@ def login_view(request):
                 elif role == 'admin':
                     return redirect('admin_home')  # Redirect to admin dashboard
             else:
-                   return render(request, 'login.html', {'error': 'Invalid username or password'})
+                return render(request, 'login.html', {'error': 'Invalid username or password'})
         except register.DoesNotExist:
             return render(request, 'login.html', {'error': 'Invalid username or password'})
         
@@ -91,7 +114,6 @@ def passbook_view(request):
     user=Transaction(customer=customer, credit=credit, debit=debit, balance=customer.balance)
     user.save()
 
-
     return render(request, 'passbook.html',
                    {'transactions': transactions}
                    )
@@ -106,7 +128,7 @@ def manager_view(request):
     return render(request, 'manager_home.html', {'customer': customer, 'manager': manager})
 
 def admin_view(request):
-    managers= register.objects.filter(role='manager')
+    admin= register.objects.filter(role='admin')
     
     branch_data = []
     for branch_name, _ in register.BRANCH_CHOICES:
@@ -115,7 +137,18 @@ def admin_view(request):
         branch_data.append({'branch_name': branch_name, 'customer_count': count})
 
     context = {
-        'managers': managers,
+        'admin': admin,
         'branch_data': branch_data,
     }
     return render(request, 'admin_home.html', context)
+
+def approve_request(request):
+    pending_admins = register.objects.filter(role='admin', isapproved=False,admin_request=True)
+    return render(request, 'admin_home.html', {'pending_admins': pending_admins})
+
+def approve_admin(request,admin_id):
+    admin = register.objects.get(id=admin_id)
+    admin.is_approved = True
+    User.save()
+    return redirect('approve_request')
+    

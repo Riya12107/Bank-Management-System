@@ -1,5 +1,4 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +24,8 @@
             <label>Username</label>
             <input type="text" name="username" required>
         </div>
-                <div class="input-group">
+
+        <div class="input-group", id="account-section", onchange="toggleBranch()">
             <label>Account Number</label>
             <input type="text" name="account_number" required>
         </div>
@@ -52,7 +52,7 @@
 
         <div class="input-group" id="branch-section">
             <label>Branch</label>
-            <select name="branch"   required>
+            <select name="branch" required>
                 <option>Select Branch</option>
                 <option>Ahmedabad</option>
                 <option>Rajkot</option>
@@ -82,10 +82,14 @@ function toggleBranch() {
     let role = document.getElementById("role").value;
     let branchSection = document.getElementById("branch-section");
     let branchSelect = document.querySelector('select[name="branch"]');
+    let accountSection = document.getElementById("account-section");
+    let account_numberSection = document.querySelector('input[name="account_number"]');
 
     if (role === "admin") {
         branchSection.style.display = "none";
         branchSelect.required = false;
+        accountSection.style.display = "none";
+        account_numberSection.required = false;
     } else {
         branchSection.style.display = "block";
         branchSelect.required = true;

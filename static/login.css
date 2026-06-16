@@ -45,6 +45,7 @@ body{
     border: 1px solid #ccc;
     border-radius: 8px;
     outline: none;
+    width: 311px;
 }
 
 .login-container input:focus,
