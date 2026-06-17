@@ -33,7 +33,7 @@ urlpatterns = [
         name='approve_request'
     ),
     path(
-        'approve/',
+        'approve/<int:admin_id>/',
         views.approve_admin,
         name='approve_admin'
     )

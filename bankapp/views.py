@@ -83,6 +83,7 @@ def login_view(request):
                     return redirect('admin_home')  # Redirect to admin dashboard
             else:
                 return render(request, 'login.html', {'error': 'Invalid username or password'})
+            
         except register.DoesNotExist:
             return render(request, 'login.html', {'error': 'Invalid username or password'})
         
@@ -135,20 +136,37 @@ def admin_view(request):
        
         count = register.objects.filter(role='customer', branch=branch_name).count()
         branch_data.append({'branch_name': branch_name, 'customer_count': count})
+    pending_admins = register.objects.filter(
+        role='admin',
+        isapproved=False
+    )
 
     context = {
         'admin': admin,
         'branch_data': branch_data,
+        'pending_admins': pending_admins,
     }
     return render(request, 'admin_home.html', context)
 
+# def approve_request(request):
+#     pending_admins = register.objects.filter(role='admin', isapproved=False,admin_request=True)
+#     return render(request, 'approve_request.html', {'pending_admins': pending_admins})
 def approve_request(request):
-    pending_admins = register.objects.filter(role='admin', isapproved=False,admin_request=True)
-    return render(request, 'admin_home.html', {'pending_admins': pending_admins})
+    pending_admins = register.objects.filter(
+        role='admin',
+        isapproved=False
+    )
 
-def approve_admin(request,admin_id):
-    admin = register.objects.get(id=admin_id)
-    admin.is_approved = True
-    User.save()
+    return render(
+        request,
+        'approve_request.html',
+        {'pending_admins': pending_admins}
+    )
+
+def approve_admin(request, admin_id):
+    admin_user = register.objects.get(id=admin_id)
+
+    admin_user.isapproved = True
+    admin_user.save()
+
     return redirect('approve_request')
-    
